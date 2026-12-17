@@ -28,6 +28,7 @@ Avoid overly clever abstractions unless they provide clear benefits.
 * Prefer explicit and readable code
 * Avoid overly compact one-liners
 * Split complex logic into helper functions when appropriate
+* Extract non-trivial inline callbacks into named functions
 
 ---
 
@@ -42,11 +43,17 @@ Avoid overly clever abstractions unless they provide clear benefits.
 
 # Project Structure
 
-All other references you need to know regarding the project will be located in the docs folder.
+Project architecture and reference documentation live in `docs/`:
 
-Consult:
+* `docs/ARCHITECTURE.md` — Tech stack, folder structure (`src/modules/<feature>/`, `src/shared/`), and module boundaries
 
-* `ARCHITECTURE.md` for folder structure and conventions
+---
+
+# Commands
+
+* `npm run dev` — Start Vite dev server
+* `npm run build` — Typecheck (`tsc -b`) and build
+* `npm run lint` — Run ESLint
 
 ---
 
@@ -66,6 +73,10 @@ When debugging:
 1. Explain root cause first
 2. Then propose the fix
 3. Keep fixes minimal unless refactoring is justified
+
+After code changes:
+
+1. Run `npm run build` and `npm run lint` to verify there are no type or lint errors
 
 ---
 

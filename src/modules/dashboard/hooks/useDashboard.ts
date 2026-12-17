@@ -3,8 +3,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { fetchInquiryAnalytics, fetchStorageUsage } from '../services/dashboard.service'
 import { fetchCurrentCalendarConfig, upsertCurrentCalendarConfig } from '../services/calendar-config.service'
 import { toast } from 'react-hot-toast'
-
-const getErrorMessage = (error: unknown) => error instanceof Error ? error.message : 'Unknown error'
+import { getErrorMessage } from '@/shared/lib/error'
 
 export const useInquiryAnalytics = () => {
   return useQuery({

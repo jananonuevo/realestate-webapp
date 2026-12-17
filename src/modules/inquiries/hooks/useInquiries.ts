@@ -1,9 +1,8 @@
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
 import { getInquiries, submitInquiry, updateInquiry, deleteInquiry } from '../services/inquiries.service'
 import { toast } from 'react-hot-toast'
+import { getErrorMessage } from '@/shared/lib/error'
 import type { InquiryFormValues } from '../types'
-
-const getErrorMessage = (error: unknown) => error instanceof Error ? error.message : 'Unknown error'
 
 export const useInquiries = () => {
   return useQuery({

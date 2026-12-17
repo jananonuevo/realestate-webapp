@@ -112,3 +112,21 @@ export const deleteProject = async (id: string): Promise<void> => {
   }
 }
 
+const uploadSingleProjectImage = async (file: File): Promise<string> => {
+  const fileExt = file.name.split('.').pop()
+  const fileName = `${Math.random().toString(36).substring(2, 15)}.${fileExt}`
+
+  const { error: uploadError } = await supabase.storage
+    .from('project-images')
+    .upload(fileName, file)
+
+  if (uploadError) throw uploadError
+
+  const { data } = supabase.storage.from('project-images').getPublicUrl(fileName)
+  return data.publicUrl
+}
+
+export const uploadProjectImages = async (files: File[]): Promise<string[]> => {
+  return Promise.all(files.map(uploadSingleProjectImage))
+}
+

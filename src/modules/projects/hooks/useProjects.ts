@@ -5,12 +5,12 @@ import {
   fetchProjectById, 
   createProject, 
   updateProject, 
-  deleteProject 
+  deleteProject,
+  uploadProjectImages,
 } from '../services/projects.service'
 import { toast } from 'react-hot-toast'
+import { getErrorMessage } from '@/shared/lib/error'
 import type { Project } from '../types'
-
-const getErrorMessage = (error: unknown) => error instanceof Error ? error.message : 'Unknown error'
 
 export const useFeaturedProjects = () => {
   return useQuery({
@@ -75,5 +75,17 @@ export const useDeleteProject = () => {
     onError: (error: unknown) => {
       toast.error(`Failed to delete project: ${getErrorMessage(error)}`)
     }
+  })
+}
+
+export const useUploadProjectImages = () => {
+  return useMutation({
+    mutationFn: uploadProjectImages,
+    onSuccess: () => {
+      toast.success('Images uploaded successfully')
+    },
+    onError: (error: unknown) => {
+      toast.error(`Error uploading images: ${getErrorMessage(error)}`)
+    },
   })
 }

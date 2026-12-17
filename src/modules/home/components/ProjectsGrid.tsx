@@ -7,6 +7,44 @@ import { ArrowRight } from 'lucide-react'
 export const ProjectsGrid = () => {
   const { data: featuredProjects, isLoading, error } = useFeaturedProjects()
 
+  const renderFeaturedProjects = () => {
+    if (isLoading) {
+      return (
+        <div className="flex gap-6 overflow-hidden">
+          {[1, 2, 3, 4].map((i) => (
+            <div key={i} className="min-w-[320px] md:min-w-[400px] h-[450px] bg-muted animate-pulse rounded-xl" />
+          ))}
+        </div>
+      )
+    }
+
+    if (error) {
+      return (
+        <div className="p-8 text-center text-destructive bg-destructive/10">
+          Failed to load featured projects.
+        </div>
+      )
+    }
+
+    if (!featuredProjects?.length) {
+      return (
+        <div className="p-12 text-center text-muted-foreground">
+          No featured projects available right now.
+        </div>
+      )
+    }
+
+    return (
+      <div className="flex overflow-x-auto gap-6 pb-8 snap-x snap-mandatory hide-scrollbar">
+        {featuredProjects.map((project) => (
+          <div key={project.id} className="min-w-[300px] md:min-w-[380px] snap-center">
+            <ProjectCard project={project} />
+          </div>
+        ))}
+      </div>
+    )
+  }
+
   return (
     <section className="py-24 bg-muted/30">
       <div className="container mx-auto px-4">
@@ -26,25 +64,7 @@ export const ProjectsGrid = () => {
 
         {/* Horizontal Bento Grid Layout */}
         <ScrollReveal direction="left" delay={0.2}>
-          {isLoading ? (
-             <div className="flex gap-6 overflow-hidden">
-               {[1, 2, 3, 4].map(i => (
-                 <div key={i} className="min-w-[320px] md:min-w-[400px] h-[450px] bg-muted animate-pulse rounded-xl" />
-               ))}
-             </div>
-          ) : error ? (
-            <div className="p-8 text-center text-destructive bg-destructive/10">Failed to load featured projects.</div>
-          ) : !featuredProjects?.length ? (
-            <div className="p-12 text-center text-muted-foreground">No featured projects available right now.</div>
-          ) : (
-            <div className="flex overflow-x-auto gap-6 pb-8 snap-x snap-mandatory hide-scrollbar">
-              {featuredProjects.map((project) => (
-                <div key={project.id} className="min-w-[300px] md:min-w-[380px] snap-center">
-                  <ProjectCard project={project} />
-                </div>
-              ))}
-            </div>
-          )}
+          {renderFeaturedProjects()}
         </ScrollReveal>
       </div>
 

@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
+import { Button } from '@/shared/ui/button'
 
 interface ProjectCarouselProps {
   images: string[]
@@ -36,24 +37,32 @@ export const ProjectCarousel = ({ images }: ProjectCarouselProps) => {
 
       {images.length > 1 && (
         <>
-          <button
+          <Button
+            variant="ghost"
+            size="icon"
             onClick={prev}
-            className="absolute left-4 top-1/2 -translate-y-1/2 p-2 bg-background/50 backdrop-blur-sm rounded-full text-foreground opacity-0 group-hover:opacity-100 transition-opacity"
+            aria-label="Previous image"
+            className="absolute left-4 top-1/2 -translate-y-1/2 rounded-full bg-background/50 backdrop-blur-sm opacity-0 group-hover:opacity-100 transition-opacity"
           >
             <ChevronLeft size={24} />
-          </button>
-          <button
+          </Button>
+          <Button
+            variant="ghost"
+            size="icon"
             onClick={next}
-            className="absolute right-4 top-1/2 -translate-y-1/2 p-2 bg-background/50 backdrop-blur-sm rounded-full text-foreground opacity-0 group-hover:opacity-100 transition-opacity"
+            aria-label="Next image"
+            className="absolute right-4 top-1/2 -translate-y-1/2 rounded-full bg-background/50 backdrop-blur-sm opacity-0 group-hover:opacity-100 transition-opacity"
           >
             <ChevronRight size={24} />
-          </button>
+          </Button>
 
           <div className="absolute bottom-4 inset-x-0 flex justify-center gap-2">
             {images.map((_, i) => (
               <button
                 key={i}
+                type="button"
                 onClick={() => setCurrentIndex(i)}
+                aria-label={`Go to image ${i + 1}`}
                 className={`w-2 h-2 rounded-full transition-all ${
                   i === currentIndex ? 'bg-primary w-4' : 'bg-primary/30 hover:bg-primary/50'
                 }`}

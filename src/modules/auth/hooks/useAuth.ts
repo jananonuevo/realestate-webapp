@@ -1,9 +1,8 @@
 import { useState, useEffect } from 'react'
 import { supabase } from '@/shared/lib/supabase'
-import type { User, Session } from '@supabase/supabase-js'
+import { getErrorMessage } from '@/shared/lib/error'
+import type { AuthChangeEvent, Session, User } from '@supabase/supabase-js'
 import { toast } from 'react-hot-toast'
-
-const getErrorMessage = (error: unknown) => error instanceof Error ? error.message : 'Unknown error'
 
 export const useAuth = () => {
   const [session, setSession] = useState<Session | null>(null)
@@ -11,22 +10,26 @@ export const useAuth = () => {
   const [loading, setLoading] = useState(true)
 
   useEffect(() => {
-    supabase.auth.getSession().then(({ data: { session } }) => {
-      setSession(session)
-      setUser(session?.user ?? null)
+    const handleInitialSession = ({ data }: { data: { session: Session | null } }) => {
+      setSession(data.session)
+      setUser(data.session?.user ?? null)
       setLoading(false)
-    })
+    }
 
-    const { data: { subscription } } = supabase.auth.onAuthStateChange((event, session) => {
-      if (event === 'SIGNED_IN' && session) {
-        toast.success(`Welcome back, ${session.user.user_metadata.full_name || 'Admin'}!`)
+    const handleAuthStateChange = (event: AuthChangeEvent, nextSession: Session | null) => {
+      if (event === 'SIGNED_IN' && nextSession) {
+        toast.success(`Welcome back, ${nextSession.user.user_metadata.full_name || 'Admin'}!`)
       }
 
-      setSession(session)
-      setUser(session?.user ?? null)
-    })
+      setSession(nextSession)
+      setUser(nextSession?.user ?? null)
+    }
 
-    return () => subscription.unsubscribe()
+    supabase.auth.getSession().then(handleInitialSession)
+
+    const { data } = supabase.auth.onAuthStateChange(handleAuthStateChange)
+
+    return () => data.subscription.unsubscribe()
   }, [])
 
   const signInWithGoogle = async () => {

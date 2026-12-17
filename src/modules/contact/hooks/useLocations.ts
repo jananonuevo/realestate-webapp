@@ -1,8 +1,7 @@
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
 import { fetchLocations, createLocation, deleteLocation } from '../services/locations.service'
 import { toast } from 'react-hot-toast'
-
-const getErrorMessage = (error: unknown) => error instanceof Error ? error.message : 'Unknown error'
+import { getErrorMessage } from '@/shared/lib/error'
 
 export const useLocations = () => {
   return useQuery({
